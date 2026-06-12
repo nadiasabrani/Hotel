@@ -1,0 +1,240 @@
+# Projet : Conception et Implémentation d'une Base de Données pour un Hôtel
+
+## Présentation
+
+Ce projet a été réalisé dans le cadre de la formation en développement backend et bases de données.
+
+L'objectif est de concevoir et d'implémenter une base de données relationnelle permettant à un hôtel de centraliser et gérer efficacement ses informations : clients, chambres, réservations, séjours et paiements.
+
+L'hôtel utilisait auparavant des registres papier et plusieurs fichiers Excel, ce qui entraînait des doublons, des erreurs et des difficultés de suivi.
+
+---
+
+# Analyse du besoin
+
+## Problèmes identifiés
+
+* Informations clients dispersées.
+* Réservations dupliquées ou incorrectes.
+* Difficulté de gestion des chambres disponibles.
+* Paiements enregistrés manuellement.
+* Consultation complexe de l'historique des séjours.
+* Production lente des statistiques.
+* Recherche d'informations chronophage.
+
+## Solution proposée
+
+Mettre en place une base de données relationnelle centralisée permettant :
+
+* La gestion des clients.
+* La gestion des chambres.
+* La gestion des réservations.
+* La gestion des séjours.
+* La gestion des paiements.
+* La génération de statistiques.
+
+---
+
+# Acteurs du système
+
+## Réceptionniste
+
+* Ajouter un client.
+* Créer une réservation.
+* Consulter les disponibilités.
+* Enregistrer les paiements.
+
+## Gestionnaire de l'hôtel
+
+* Consulter les statistiques.
+* Gérer les chambres.
+* Consulter les séjours.
+
+## Administrateur de la base de données
+
+* Créer et maintenir la base de données.
+* Assurer l'intégrité des données.
+* Effectuer les sauvegardes.
+
+---
+
+# User Stories
+
+### US1 : Gestion des clients
+
+En tant que réceptionniste, je veux enregistrer un client afin de pouvoir gérer ses réservations.
+
+### US2 : Gestion des chambres
+
+En tant que gestionnaire, je veux consulter les chambres disponibles afin d'attribuer une chambre à un client.
+
+### US3 : Gestion des réservations
+
+En tant que réceptionniste, je veux enregistrer une réservation afin de garantir une chambre au client.
+
+### US4 : Gestion des paiements
+
+En tant que réceptionniste, je veux enregistrer un paiement afin de suivre les règlements des clients.
+
+### US5 : Statistiques
+
+En tant que gestionnaire, je veux consulter les statistiques des réservations afin d'analyser l'activité de l'hôtel.
+
+---
+
+# Modélisation des données
+
+## Entités principales
+
+### CLIENT
+
+* id_client
+* nom
+* prenom
+* email
+* telephone
+
+### CHAMBRE
+
+* id_chambre
+* numero
+* type
+* prix_nuit
+* statut
+
+### RESERVATION
+
+* id_reservation
+* date_reservation
+* date_arrivee
+* date_depart
+* statut
+
+### PAIEMENT
+
+* id_paiement
+* montant
+* date_paiement
+* mode_paiement
+
+### SEJOUR
+
+* id_sejour
+* date_checkin
+* date_checkout
+
+---
+
+# Relations
+
+* Un client peut effectuer plusieurs réservations.
+* Une réservation concerne une seule chambre.
+* Une réservation peut générer plusieurs paiements.
+* Un client peut effectuer plusieurs séjours.
+
+---
+
+# Modèle Logique de Données (MLD)
+
+CLIENT(
+id_client PK,
+nom,
+prenom,
+email UNIQUE,
+telephone
+)
+
+CHAMBRE(
+id_chambre PK,
+numero UNIQUE,
+type,
+prix_nuit,
+statut
+)
+
+RESERVATION(
+id_reservation PK,
+date_reservation,
+date_arrivee,
+date_depart,
+statut,
+id_client FK,
+id_chambre FK
+)
+
+PAIEMENT(
+id_paiement PK,
+montant,
+date_paiement,
+mode_paiement,
+id_reservation FK
+)
+
+SEJOUR(
+id_sejour PK,
+date_checkin,
+date_checkout,
+id_client FK,
+id_chambre FK
+)
+
+---
+
+# Technologies utilisées
+
+* MySQL
+* phpMyAdmin
+* XAMPP
+
+---
+
+# Fonctionnalités SQL réalisées
+
+## Structure
+
+* CREATE DATABASE
+* CREATE TABLE
+* ALTER TABLE
+* DROP TABLE
+
+## Contraintes
+
+* PRIMARY KEY
+* FOREIGN KEY
+* NOT NULL
+* UNIQUE
+* AUTO_INCREMENT
+* DEFAULT
+
+## Manipulation des données
+
+* INSERT
+* UPDATE
+* DELETE
+
+## Consultation des données
+
+* SELECT
+* WHERE
+* LIKE
+* IN
+* BETWEEN
+* ORDER BY
+* GROUP BY
+* HAVING
+* LIMIT
+
+---
+
+# Livrables
+
+* database.sql
+* MCD.pdf ou MCD.png
+* MLD.pdf ou MLD.png
+* README.md
+
+---
+
+# Conclusion
+
+Cette base de données permet de centraliser les informations de l'hôtel, d'améliorer la gestion des réservations, des chambres, des clients et des paiements tout en facilitant la production de statistiques et l'exploitation des données.
